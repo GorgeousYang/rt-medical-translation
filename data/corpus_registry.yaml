@@ -1,0 +1,23 @@
+version: "2.0"
+existing:
+  full_texts: 47
+  lecture_references: 8
+  medical_policy_references: 7
+  note: "统计规则主要由商业与监管语料支撑，学术结构为参照，不混作句法统计。"
+expansion_targets:
+  - id: rt_academic
+    scope: "ASTRO / ESTRO / RSNA 放疗与医学影像英文报告"
+    labels: [academic, radiotherapy, imaging]
+    fields: [speaker_role, audience, duration, slide_count, transcript_status, citation]
+  - id: vendor_demo
+    scope: "TPS / ART / CBCT / QA 产品演示与客户培训"
+    labels: [product, demo, training]
+    fields: [product, workflow_step, claim_type, metric, citation]
+  - id: hospital_management
+    scope: "医院信息化、科室建设与项目进展汇报"
+    labels: [management, project, decision]
+    fields: [decision_request, risk, milestone, owner, deadline]
+  - id: chinese_speaker
+    scope: "中国讲者英文医学汇报的录音转写与人工校订"
+    labels: [non_native, pronunciation, rehearsal]
+    fields: [first_language, wpm, pause_rate, terminology_errors, consent_status]

@@ -1,0 +1,48 @@
+version: "3.1"
+source: references/terminology.md
+# Candidate forms for warnings; not proof of a standard or project lock.
+terms:
+  - zh: 在线自适应
+    en: online ART
+    status: candidate
+  - zh: 自适应放疗
+    en: adaptive radiotherapy
+    status: candidate
+  - zh: 剂量重算
+    en: dose recalculation
+    status: candidate
+  - zh: 危及器官
+    en: organ at risk
+    abbreviation: OAR
+    status: candidate
+  - zh: 计划系统
+    en: treatment planning system
+    abbreviation: TPS
+    status: candidate
+  - zh: 计划靶区
+    en: planning target volume
+    abbreviation: PTV
+    status: candidate
+  - zh: 临床靶区
+    en: clinical target volume
+    abbreviation: CTV
+    status: candidate
+  - zh: 剂量体积直方图
+    en: dose-volume histogram
+    abbreviation: DVH
+    status: candidate
+  - zh: 锥形束计算机断层扫描
+    en: cone-beam CT
+    abbreviation: CBCT
+    status: candidate
+  - zh: 质量保证
+    en: quality assurance
+    abbreviation: QA
+    status: candidate
+  - zh: DICOM
+    en: DICOM
+    status: candidate
+forbidden:
+  - "possesses the function of"
+  - "in today's rapidly evolving landscape"
+  - "game-changer"

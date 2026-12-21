@@ -1,0 +1,18 @@
+version: "3.1"
+# Optional internal structure, not a mandatory deliverable schema.
+deliverables: user_requested_only
+optional_work_fields:
+  - content_blocks
+  - source_to_target_correspondence
+  - terminology_decisions
+  - change_log
+  - unresolved_items
+block:
+  slide_number: null  # only when paired with actual slides
+  script: null
+  optional_fields: [word_count, estimated_seconds, stage_cues]
+timing:
+  estimated_words_per_minute: 130
+  status: rehearsal_reference_only
+  sentence_word_limit: null
+  stage_cue_limit: null

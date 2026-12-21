@@ -1,0 +1,5 @@
+[Slide 1]
+We image the patient every day. This creates a clear clinical signal.
+
+[Slide 2]
+Our workflow recalculates the dose after each new CBCT image. The system then checks the treatment plan.

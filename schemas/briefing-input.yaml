@@ -1,0 +1,20 @@
+version: "3.1"
+# Optional work record; fill known facts, ask only when the task requires them.
+operation: null  # new_translation | retranslation | review | local_edit | apply_approved
+scope: null
+current_source: null
+current_target: null
+approved_changes: []
+audience:
+  professional: null
+  country_or_region: null
+  confirmed_in_session: false
+currency: null
+source_language: null
+target_language: null
+carrier: null  # document | slides | spoken_script | speaker_notes | cue_card
+genre: null
+duration_minutes: null
+slide_selection: null
+allow_reorder: false
+fixed_phrasing: []  # text/function, scope, confirmation source, latest override
