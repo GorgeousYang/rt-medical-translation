@@ -6,7 +6,7 @@
 
 三条使用规则：
 
-1. **`在线自适应` 推荐统一为 online ART，不轮换**。这是本表的推荐写法：正式材料中同一概念应全稿一致，写 online ART，不写 online adaptive radiotherapy 全称，不写 on-line ART；客户或项目另有指定时，以当次确认为准。
+1. **在线自适应放疗按同一概念保持称谓一致**。既有 ART 项目已确认使用 `online ART` 时，在该项目及适用受众范围内沿用，不为避免重复轮换同义称谓。新任务按 terminology.md、speech.md 判断缩写及首次释义要求，需要展开时可用 `online adaptive radiotherapy (ART)`。项目用法不自动扩展为所有任务的固定口径，`on-line ART` 等拼写变体不用于制造变化。
 2. **厂商功能名不是通用术语**。第六节那些带官方大小写的写法只在指该厂商产品时使用，写通用技术描述时要退回通用词，否则等于替厂商做广告。
 3. **中文同名但英文不同时，一律查第九节**。自适应计划、自动勾画、逐日剂量这几组各有两三种英文写法，选错不构成语法错误，但会让读者判断不出你说的是哪家系统、哪个环节。
 
@@ -33,7 +33,7 @@
 |---|---|---|
 | 自适应放疗 | adaptive radiotherapy (ART) | NRG 综述与 ESTRO POP-ART；缩写 ART，勿写成 adaptive RT 以外的变体 |
 | 图像引导自适应放疗 | image-guided adaptive radiotherapy (IGART) | 胃肠肿瘤综述；易错：IGART 是 IGRT 的子集，不等同 IGRT |
-| 在线自适应 | online ART | 推荐写法，不写全称；文献另有 oART、OnART 等写法，不统一，不采用。离线自适应对应 offline ART |
+| 在线自适应 | online ART | 项目锁定写法，不写全称；文献另有 oART、OnART 等写法，不统一，不采用。离线自适应对应 offline ART |
 | 离线自适应 | offline adaptive radiotherapy (offline ART) | ESTRO POP-ART 分 offline ad-hoc 与 offline protocol 两类 |
 | 实时自适应 | real-time adaptive radiotherapy (real-time ART) | ESTRO 与 NRG 三分类之三；主流写法 real-time ART |
 | 分次间自适应 | interfractional plan adaptation | 阿姆斯特丹 MRgRT 研究；亦作 interfraction adaptation |
@@ -427,7 +427,7 @@
 
 | 中文 | 英文 | 备注 |
 |---|---|---|
-| 在线自适应放疗系统 | online adaptive radiotherapy system | 类别词，非注册商品名，与 online ART 的推荐写法不冲突（该写法针对动作与流程，系统类别名保留全称）/ 厂商原文多用 online adaptive RT、online adaptation / 勿逐字写成 on-line self-adaptive |
+| 在线自适应放疗系统 | online adaptive radiotherapy system | 类别词，非注册商品名，不违反 online ART 锁定项（锁定针对动作与流程，系统类别名保留全称）/ 厂商原文多用 online adaptive RT、online adaptation / 勿逐字写成 on-line self-adaptive |
 | MR 引导放疗系统 | MR-guided radiotherapy system (MRgRT) | Elekta 官网用 MR-guided radiotherapy / ViewRay Systems 原文用 MRI-guided radiation therapy / 缩写 MRgRT 为通用写法 |
 | MR 直线加速器 | MR-Linac | Elekta 官方作 MR-linac，亦见 MR-Linac / 勿写成 MR linac 全小写 |
 | 自适应放疗平台 | adaptive radiotherapy platform | Elekta 官网称 Unity 为 MR-guided adaptive radiotherapy platform / 属描述性表述，不是型号 |

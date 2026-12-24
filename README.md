@@ -1,6 +1,6 @@
 # 放疗与医学影像翻译 Skill（rt-medical-translation）
 
-面向放疗与医学影像专业材料的中英翻译 Agent Skill。工作流将「通用翻译」与「按载体加工」拆成两阶段：先产出自洽、准确的通用译文，再按文档、幻灯片或口播稿分别加工。内置 20 份参考文档、4 个结构与口播检查脚本及 14 项自动化回归测试。
+面向放疗与医学影像专业材料的中英翻译 Agent Skill。工作流将「通用翻译」与「按载体加工」拆成两阶段：先产出自洽、准确的通用译文，再按文档、幻灯片或口播稿分别加工。内置 21 份参考文档、4 个结构与口播检查脚本及 17 项自动化回归测试（当前版本 `v3.6.0`）。
 
 适用于支持加载 `SKILL.md` 的 Agent（Codex、Claude Code、WorkBuddy 等）。全部规则与脚本均在本地运行，不调用模型 API。
 
@@ -9,8 +9,8 @@
 相关文档：[完整翻译走查示例](docs/walkthrough.md) · [技能入口（SKILL.md）](SKILL.md)
 
 ![MIT](https://img.shields.io/badge/License-MIT-0f766e)
-![回归测试](https://img.shields.io/badge/回归测试-14%2F14%20通过-0f766e)
-![参考文档](https://img.shields.io/badge/参考文档-20%20份-0f766e)
+![回归测试](https://img.shields.io/badge/回归测试-17%2F17%20通过-0f766e)
+![参考文档](https://img.shields.io/badge/参考文档-21%20份-0f766e)
 ![辅助脚本](https://img.shields.io/badge/辅助脚本-4%20个-64748b)
 
 ---
@@ -90,9 +90,9 @@ flowchart LR
 | 路径 | 说明 |
 | :--- | :--- |
 | `SKILL.md` | 入口文件：任务路径、两阶段流程、核查规则与引用索引 |
-| `references/` | 20 份参考文档（含翻译方法、PPT/口播规则及 8 份领域术语表；`art.md` 含 473 条术语对照，`tg263-structures.md` 含 717 个标准结构名） |
+| `references/` | 21 份参考文档（含翻译方法、PPT/口播规则与从材料到讲稿执行流程及 8 份领域术语表；`art.md` 含 473 条术语对照，`tg263-structures.md` 含 717 个标准结构名） |
 | `scripts/` | 4 个命令行检查脚本、共享解析模块与依赖清单 |
-| `tests/` | 14 项自动化回归测试与示例口播稿 |
+| `tests/` | 17 项自动化回归测试与示例口播稿 |
 | `docs/walkthrough.md` | 两阶段转换走查示例与压缩失误反例 |
 
 <details>
@@ -102,7 +102,7 @@ flowchart LR
 | :--- | :--- |
 | `references/theory.md`、`techniques.md`、`writing-style.md`、`textbook-cases.md` | 理解消歧、翻译单位、常用技巧适用条件、语体立场与迁移边界参考 |
 | `references/ppt-style.md`、`ppt-corpus.md` | 幻灯片加工规则与样本形式统计 |
-| `references/speech.md`、`speech-scenarios.md`、`speech-corpus.md`、`speech-qa.md` | 口播稿加工、场景视角、语料统计与脚本能力说明 |
+| `references/speech.md`、`speech-writing.md`、`speech-scenarios.md`、`speech-corpus.md`、`speech-qa.md` | 口播稿加工、从材料到汇报稿执行流程、场景视角、语料统计与脚本能力说明 |
 | `references/terminology.md`、`locked-phrasing.md` | 核心术语规范与固定口径记录规则 |
 | `references/imaging.md`、`algorithms.md`、`dosimetry.md`、`art.md`、`anatomy.md`、`tg263-structures.md`、`informatics.md`、`regulatory.md` | 影像、算法、剂量、自适应放疗、解剖、TG-263 结构、DICOM/接口与法规术语表 |
 | `data/terminology.yaml`、`corpus_registry.yaml` | 候选术语与禁用短语配置、语料登记模板 |
@@ -112,17 +112,17 @@ flowchart LR
 
 ## 五、质量验证
 
-`tests/test_workflow_helpers.py` 包含 14 项自动化回归测试，按三类真实故障组织：
+`tests/test_workflow_helpers.py` 包含 17 项自动化回归测试，按三类真实故障组织：
 
-- **结构与页码检查**：中英对照时仅统计英文并排除元数据；对照顺序错位、页码乱序、重复与越界分别报错；嵌套组合、表格、图片与备注抽取正常。
-- **术语与口播检查**：候选术语缺失仅报 `WARN`（不强制替换）；词数统计仅计口播正文并输出 `not_checked` 字段。
+- **结构与页码检查**：中英对照时仅统计英文并排除元数据；对照顺序错位、页码乱序、重复与越界分别报错；识别 `[Slide N]` 块前的开场正文并放行元数据与提示语；嵌套组合、表格、图片与备注抽取正常。
+- **术语与口播检查**：中文提示语在语言检查前剔除；候选术语缺失仅报 `WARN`（不强制替换）；词数统计仅计口播正文并输出 `not_checked` 字段。
 - **异常输入拒收**：备注读取失败不静默视为空备注；非法术语表、空稿与非正时长返回明确错误；转写稿词数相同亦不误报为语义通过。
 
 本机实测输出（Python 3.13、`python-pptx 1.0.2`、`PyYAML`）：
 
 ```text
 $ python -m unittest tests/test_workflow_helpers.py
-Ran 14 tests
+Ran 17 tests
 OK
 
 $ python scripts/lint_speech.py tests/golden_cases/sample_script.txt
@@ -142,7 +142,7 @@ $ python scripts/rehearsal_report.py tests/golden_cases/sample_script.txt --seco
 # 克隆至 Codex skills 目录（目录名须与 SKILL.md 的 name 一致）
 git clone https://github.com/GorgeousYang/rt-medical-translation.git "$HOME\.codex\skills\rt-medical-translation"
 
-# 运行 14 项回归测试
+# 运行 17 项回归测试
 cd "$HOME\.codex\skills\rt-medical-translation"
 python -m unittest tests/test_workflow_helpers.py
 

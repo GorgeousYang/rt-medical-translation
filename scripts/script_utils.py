@@ -7,9 +7,17 @@ HEADER = re.compile(r'^\s*\[Slide\s+(\d+)\][^\r\n]*$', re.I | re.M)
 def words(s):
     return re.findall(r"\b[A-Za-z]+(?:[-'’][A-Za-z]+)*\b|\b\d+(?:[.,]\d+)*\b", s)
 
+def clean_body(text):
+    # Exclude declared non-spoken cues and known generated statistics before language checks.
+    lines = [line for line in text.splitlines()
+             if not re.match(r'^\s*English:\s*\d+\s+words\b', line, re.I)]
+    return re.sub(r'\[[^\]\r\n]+\]', '', '\n'.join(lines))
+
 def load_script(path, bilingual_order=None):
     text = Path(path).read_text(encoding='utf-8-sig')
     matches = list(HEADER.finditer(text))
+    if matches and clean_body(text[:matches[0].start()]).strip():
+        raise ValueError('Text before first [Slide N] block; place opening remarks in the appropriate slide block')
     blocks = [(int(m.group(1)), text[m.end():matches[i+1].start() if i+1 < len(matches) else len(text)])
               for i, m in enumerate(matches)]
     if bilingual_order:
@@ -21,21 +29,9 @@ def load_script(path, bilingual_order=None):
                 raise ValueError('Bilingual pair has different slide numbers')
             selected.append(blocks[i + (1 if bilingual_order == 'zh-en' else 0)])
         blocks = selected
-    elif re.search(r'[\u4e00-\u9fff]', text):
-        raise ValueError('Chinese text detected; supply an English-only export or explicit --bilingual-order')
-    body = '\n'.join(b for _, b in blocks) if blocks else text
-    if bilingual_order and re.search(r'[\u4e00-\u9fff]', body):
-        raise ValueError('Selected body still contains Chinese text; verify declared order or export English only')
-    lines = []
-    for line in body.splitlines():
-        # Ignore known generated statistics and standalone stage cues, never arbitrary prose.
-        if re.match(r'^\s*English:\s*\d+\s+words\b', line, re.I):
-            continue
-        if re.fullmatch(r'\s*\[[^\]]+\]\s*', line):
-            continue
-        lines.append(line)
-    body = '\n'.join(lines)
-    body = re.sub(r'\[[^\]\r\n]+\]', '', body)
+    body = clean_body('\n'.join(b for _, b in blocks) if blocks else text)
+    if re.search(r'[\u4e00-\u9fff]', body):
+        raise ValueError('Chinese body text detected; verify --bilingual-order or export English only')
     return body, [n for n, _ in blocks]
 
 def slide_issues(slides, expected=None):

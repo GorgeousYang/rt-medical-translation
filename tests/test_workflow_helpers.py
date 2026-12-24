@@ -42,6 +42,28 @@ class WorkflowHelpers(unittest.TestCase):
         p = self.text('paired.txt', '[Slide 1]\n中文\n[Slide 1]\nEnglish.\n')
         with self.assertRaises(ValueError): load_script(p)
 
+    def test_chinese_cues_are_removed_before_language_check(self):
+        for content, order in [
+            ('[介绍参会人员]\nWe review [指图] the plan.', None),
+            ('[Slide 1]\n中文稿\n[Slide 1]\n[介绍参会人员]\nWe review the plan.', 'zh-en'),
+        ]:
+            with self.subTest(order=order):
+                body, _ = load_script(self.text('cues.txt', content), order)
+                self.assertEqual(body.split(), ['We', 'review', 'the', 'plan.'])
+
+    def test_opening_before_slide_blocks_is_reported(self):
+        for order in (None, 'zh-en'):
+            with self.subTest(order=order):
+                p = self.text('opening.txt', 'Opening remarks.\n[Slide 1]\nThe plan.')
+                with self.assertRaisesRegex(ValueError, 'before first'):
+                    load_script(p, order)
+
+    def test_metadata_and_cues_before_slide_blocks_are_allowed(self):
+        p = self.text('metadata.txt', '[介绍参会人员]\nEnglish: 99 words\n[Slide 1]\nThe plan.')
+        body, slides = load_script(p)
+        self.assertEqual(body.strip(), 'The plan.')
+        self.assertEqual(slides, [1])
+
     def test_malformed_pairs_rejected(self):
         p = self.text('paired.txt', '[Slide 1]\n中文\n[Slide 2]\nEnglish.\n')
         with self.assertRaises(ValueError): load_script(p, 'zh-en')

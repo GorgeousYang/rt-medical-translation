@@ -14,7 +14,7 @@ source_language: null
 target_language: null
 carrier: null  # document | slides | spoken_script | speaker_notes | cue_card
 genre: null
-duration_minutes: null
+duration_minutes: null  # User-specified target duration, not an estimate.
 slide_selection: null
 allow_reorder: false
 fixed_phrasing: []  # text/function, scope, confirmation source, latest override

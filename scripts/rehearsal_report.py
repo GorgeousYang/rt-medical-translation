@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Word-count and pace comparison only; cannot detect omissions or accuracy."""
+"""Script text counts and observed transcript pace; cannot detect omissions or accuracy."""
 import argparse, json, sys
 from pathlib import Path
 from script_utils import load_script, words
@@ -13,11 +13,12 @@ def main():
     try:
         text, _ = load_script(a.script, a.bilingual_order)
         sw = words(text)
-        if not sw: raise ValueError('No spoken words found')
-        out = {'script_words': len(sw), 'reference_seconds_at_130_wpm': round(len(sw)/130*60, 1),
+        if not sw: raise ValueError('No English body words found')
+        out = {'script_words': len(sw),
+               'word_count_basis': 'selected English body text, including optional reading alternatives',
                'not_checked': ['omitted content', 'speech recognition accuracy', 'translation quality']}
         if a.seconds:
-            out.update(actual_seconds=a.seconds, script_based_wpm=round(len(sw)/(a.seconds/60), 1))
+            out['actual_seconds'] = a.seconds
         if a.transcript:
             tw = words(Path(a.transcript).read_text(encoding='utf-8-sig'))
             out.update(transcript_words=len(tw), word_count_delta=len(tw)-len(sw))

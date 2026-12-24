@@ -31,13 +31,11 @@ def check_terms(text, glossary, source=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('script', help='UTF-8 plain text, not DOCX/PPTX')
-    ap.add_argument('--minutes', type=float)
     ap.add_argument('--require-slides', action='store_true')
     ap.add_argument('--bilingual-order', choices=['zh-en', 'en-zh'])
     ap.add_argument('--source', help='Optional UTF-8 source text for candidate-term warnings')
     ap.add_argument('--glossary', default=str(Path(__file__).parents[1] / 'data' / 'terminology.yaml'))
     a = ap.parse_args()
-    if a.minutes is not None and a.minutes <= 0: ap.error('--minutes must be positive')
     try:
         text, slides = load_script(a.script, a.bilingual_order)
         source = Path(a.source).read_text(encoding='utf-8-sig') if a.source else None
@@ -53,11 +51,10 @@ def main():
         if len(words(s)) > 25:
             issues.append(('WARN', f'segment {i} exceeds 25 words; optional listening review, not a limit'))
     total = len(words(text))
-    if a.minutes:
-        issues.append(('INFO', f'planned {a.minutes} min; reference estimate {total / 130:.2f} min, verify by rehearsal'))
     if re.search(r'(?<!\w)\d+(?:\.\d+)?\s*(?:%|mm\b|Gy\b)', text):
         issues.append(('WARN', 'check spoken readings for symbols and units'))
-    print(json.dumps({'slides': slides, 'word_count': total, 'estimated_minutes': round(total/130, 2),
+    print(json.dumps({'slides': slides, 'word_count': total,
+                      'word_count_basis': 'selected English body text, including optional reading alternatives',
                       'coverage': ['selected-language slide structure', 'approximate English word count', 'candidate terminology/style warnings'],
                       'not_checked': ['semantic fidelity', 'number/unit/currency equivalence', 'discourse-function coverage', 'naturalness', 'visual layout'],
                       'issues': [{'level': level, 'message': msg} for level, msg in issues]}, ensure_ascii=False, indent=2))
