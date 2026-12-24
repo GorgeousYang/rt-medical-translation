@@ -8,7 +8,7 @@
 
 相关文档：[完整翻译走查示例](docs/walkthrough.md) · [技能入口（SKILL.md）](SKILL.md)
 
-> **Skill 规则失效与修法分析**：[速览](docs/rule-failure-framework.md) · [完整论文 PDF](docs/rule-failure-analysis.pdf)  
+> **《医学英译技能包的规则失效类型与修正方法》**：[速览](docs/rule-failure-framework.md) · [完整论文 PDF](docs/rule-failure-analysis.pdf)  
 > 针对这个 Skill 的 50 次规则修改做了一次分类复盘：新增规则只能解决少数遗漏，绝大多数失效来自多处未同步、边界模糊或触发位置不当。文档整理了对应的修法与检查清单，也适用于维护其他同类规则库。
 
 ![MIT](https://img.shields.io/badge/License-MIT-0f766e)
@@ -96,7 +96,7 @@ flowchart LR
 | `references/` | 22 份参考文档（含翻译方法、PPT/口播规则、从材料到讲稿执行流程、GB/T 17857—1999 术语对照 426 条及 8 份领域术语表；`art.md` 含 473 条术语对照，`tg263-structures.md` 含 717 个标准结构名） |
 | `scripts/` | 4 个命令行检查脚本、共享解析模块与依赖清单 |
 | `tests/` | 17 项自动化回归测试与示例口播稿 |
-| `docs/rule-failure-framework.md` | Skill 规则失效与修法分析（[完整论文 PDF](docs/rule-failure-analysis.pdf)） |
+| `docs/rule-failure-framework.md` | 《医学英译技能包的规则失效类型与修正方法》（[完整论文 PDF](docs/rule-failure-analysis.pdf)） |
 | `docs/walkthrough.md` | 两阶段转换走查示例与压缩失误反例 |
 
 <details>
