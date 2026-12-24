@@ -6,7 +6,7 @@
 
 > 本仓库为去标识化公开版本：不含公司或项目名称、内部术语口径、真实稿件与个人信息。
 
-相关文档：[完整翻译走查示例](docs/walkthrough.md) · [技能入口（SKILL.md）](SKILL.md)
+相关文档：[规则失效分析速览（50 条修订复盘）](docs/rule-failure-framework.md) · [完整翻译走查示例](docs/walkthrough.md) · [技能入口（SKILL.md）](SKILL.md)
 
 ![MIT](https://img.shields.io/badge/License-MIT-0f766e)
 ![回归测试](https://img.shields.io/badge/回归测试-17%2F17%20通过-0f766e)
@@ -93,6 +93,7 @@ flowchart LR
 | `references/` | 22 份参考文档（含翻译方法、PPT/口播规则、从材料到讲稿执行流程、GB/T 17857—1999 术语对照 426 条及 8 份领域术语表；`art.md` 含 473 条术语对照，`tg263-structures.md` 含 717 个标准结构名） |
 | `scripts/` | 4 个命令行检查脚本、共享解析模块与依赖清单 |
 | `tests/` | 17 项自动化回归测试与示例口播稿 |
+| `docs/rule-failure-framework.md` | 50 条真实规则修订复盘速览（8 类失效、6 种修法与现场检查表；内附完整论文 PDF 链接） |
 | `docs/walkthrough.md` | 两阶段转换走查示例与压缩失误反例 |
 
 <details>
