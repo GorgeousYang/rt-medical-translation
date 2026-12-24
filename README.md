@@ -1,6 +1,6 @@
 # 放疗与医学影像翻译 Skill（rt-medical-translation）
 
-面向放疗与医学影像专业材料的中英翻译 Agent Skill。工作流将「通用翻译」与「按载体加工」拆成两阶段：先产出自洽、准确的通用译文，再按文档、幻灯片或口播稿分别加工。内置 21 份参考文档、4 个结构与口播检查脚本及 17 项自动化回归测试（当前版本 `v3.6.0`）。
+面向放疗与医学影像专业材料的中英翻译 Agent Skill。工作流将「通用翻译」与「按载体加工」拆成两阶段：先产出自洽、准确的通用译文，再按文档、幻灯片或口播稿分别加工。内置 22 份参考文档、4 个结构与口播检查脚本及 17 项自动化回归测试（当前版本 `v3.6.1`）。
 
 适用于支持加载 `SKILL.md` 的 Agent（Codex、Claude Code、WorkBuddy 等）。全部规则与脚本均在本地运行，不调用模型 API。
 
@@ -10,7 +10,7 @@
 
 ![MIT](https://img.shields.io/badge/License-MIT-0f766e)
 ![回归测试](https://img.shields.io/badge/回归测试-17%2F17%20通过-0f766e)
-![参考文档](https://img.shields.io/badge/参考文档-21%20份-0f766e)
+![参考文档](https://img.shields.io/badge/参考文档-22%20份-0f766e)
 ![辅助脚本](https://img.shields.io/badge/辅助脚本-4%20个-64748b)
 
 ---
@@ -90,7 +90,7 @@ flowchart LR
 | 路径 | 说明 |
 | :--- | :--- |
 | `SKILL.md` | 入口文件：任务路径、两阶段流程、核查规则与引用索引 |
-| `references/` | 21 份参考文档（含翻译方法、PPT/口播规则与从材料到讲稿执行流程及 8 份领域术语表；`art.md` 含 473 条术语对照，`tg263-structures.md` 含 717 个标准结构名） |
+| `references/` | 22 份参考文档（含翻译方法、PPT/口播规则、从材料到讲稿执行流程、GB/T 17857—1999 术语对照 426 条及 8 份领域术语表；`art.md` 含 473 条术语对照，`tg263-structures.md` 含 717 个标准结构名） |
 | `scripts/` | 4 个命令行检查脚本、共享解析模块与依赖清单 |
 | `tests/` | 17 项自动化回归测试与示例口播稿 |
 | `docs/walkthrough.md` | 两阶段转换走查示例与压缩失误反例 |
@@ -103,7 +103,7 @@ flowchart LR
 | `references/theory.md`、`techniques.md`、`writing-style.md`、`textbook-cases.md` | 理解消歧、翻译单位、常用技巧适用条件、语体立场与迁移边界参考 |
 | `references/ppt-style.md`、`ppt-corpus.md` | 幻灯片加工规则与样本形式统计 |
 | `references/speech.md`、`speech-writing.md`、`speech-scenarios.md`、`speech-corpus.md`、`speech-qa.md` | 口播稿加工、从材料到汇报稿执行流程、场景视角、语料统计与脚本能力说明 |
-| `references/terminology.md`、`locked-phrasing.md` | 核心术语规范与固定口径记录规则 |
+| `references/terminology.md`、`gbt17857-terms.md`、`locked-phrasing.md` | 核心术语规范、GB/T 17857—1999 中英术语对照（426 条）与固定口径记录规则 |
 | `references/imaging.md`、`algorithms.md`、`dosimetry.md`、`art.md`、`anatomy.md`、`tg263-structures.md`、`informatics.md`、`regulatory.md` | 影像、算法、剂量、自适应放疗、解剖、TG-263 结构、DICOM/接口与法规术语表 |
 | `data/terminology.yaml`、`corpus_registry.yaml` | 候选术语与禁用短语配置、语料登记模板 |
 | `schemas/` | 可选的输入/输出翻译工作记录格式 |
